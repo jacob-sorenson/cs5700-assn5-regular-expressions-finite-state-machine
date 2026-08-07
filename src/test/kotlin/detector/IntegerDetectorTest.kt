@@ -9,16 +9,17 @@ class IntegerDetectorTest {
     private val detector = IntegerDetector()
 
     @Test
-    fun `accepts positive integers without leading zeroes`() {
-        listOf("1", "9", "10", "42", "9876543210").forEach { input ->
+    fun `accepts assignment examples and positive integers without leading zeroes`() {
+        listOf("1", "123", "3452342352434534524346", "9", "10", "42").forEach { input ->
             assertTrue(detector.test(input), "Expected '$input' to be accepted")
         }
     }
 
     @Test
-    fun `rejects empty input and zero`() {
-        assertFalse(detector.test(""))
-        assertFalse(detector.test("0"))
+    fun `rejects assignment examples`() {
+        listOf("", "0123", "132a", "0").forEach { input ->
+            assertFalse(detector.test(input), "Expected '$input' to be rejected")
+        }
     }
 
     @Test

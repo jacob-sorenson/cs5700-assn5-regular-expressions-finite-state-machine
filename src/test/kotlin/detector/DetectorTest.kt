@@ -9,7 +9,7 @@ class DetectorTest {
     @Test
     fun `test returns the result supplied by a detector implementation`() {
         val detector = object : Detector {
-            override fun test(str: String): Boolean = str == "accepted"
+            override fun test(input: String): Boolean = input == "accepted"
         }
 
         assertTrue(detector.test("accepted"))

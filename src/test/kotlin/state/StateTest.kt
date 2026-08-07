@@ -7,10 +7,9 @@ import kotlin.test.assertSame
 class StateTest {
 
     @Test
-    fun `state implementation can process input and report acceptance`() {
+    fun `state is non-accepting by default`() {
         val state = object : State {
             override fun process(character: String): State = this
-            override fun isAccepting(): Boolean = false
         }
 
         assertSame(state, state.process("a"))

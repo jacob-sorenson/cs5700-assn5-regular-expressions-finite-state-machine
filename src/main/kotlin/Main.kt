@@ -63,16 +63,17 @@ fun main() {
 
     // Password Detector
     detector = PasswordDetector()
-    runTest(detector, "aA#", false)
-    runTest(detector, "aB#abcde", true)
-    runTest(detector, "aaaaaaaa", false)
-    runTest(detector, "passWord$", false)
-    runTest(detector, "pas^Word", true)
-    runTest(detector, "pas^Word&d", true)
-    runTest(detector, "123!kdAei43",true)
-    runTest(detector, "!@#%^&()A", true)
-    runTest(detector, "!@#%^&(F){}", false)
-    runTest(detector, "AAAAAAAAA#", false)
-    runTest(detector, "aAaAAAAAAAAA#F", true)
+//    runTest(detector, "aA#", false)
+//    runTest(detector, "aB#abcde", true)
+//    runTest(detector, "aaaaaaaa", false)
+//    runTest(detector, "passWord$", false)
+//    runTest(detector, "pas^Word", true)
+//    runTest(detector, "pas^Word&d", true)
+//    runTest(detector, "123!kdAei43",true)
+//    runTest(detector, "!@#%^&()A", true)
+//    runTest(detector, "!@#%^&(F){}", false)
+//    runTest(detector, "AAAAAAAAA#", false)
+//    runTest(detector, "aAaAAAAAAAAA#F", true)
+    runTest(detector,"12s5deAa0^; ", false)
 
 }

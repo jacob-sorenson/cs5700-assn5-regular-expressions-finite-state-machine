@@ -9,21 +9,28 @@ class FloatDetectorTest {
     private val detector = FloatDetector()
 
     @Test
-    fun `accepts floats with digits on both sides of decimal point`() {
-        listOf("0.0", "0.5", "1.0", "12.34", "987654321.012345").forEach { input ->
+    fun `accepts assignment examples and floats with digits on both sides of decimal point`() {
+        listOf(
+            "1.0",
+            "123.34",
+            "0.20000",
+            "12349871234.12340981234098",
+            "0.0",
+            "0.5",
+        ).forEach { input ->
             assertTrue(detector.test(input), "Expected '$input' to be accepted")
         }
     }
 
     @Test
     fun `accepts floats without a whole-number digit`() {
-        listOf(".0", ".5", ".123").forEach { input ->
+        listOf(".123", ".0", ".5").forEach { input ->
             assertTrue(detector.test(input), "Expected '$input' to be accepted")
         }
     }
 
     @Test
-    fun `rejects input without a fractional digit`() {
+    fun `rejects empty input and values without a fractional digit`() {
         listOf("", ".", "0", "1", "0.", "12.").forEach { input ->
             assertFalse(detector.test(input), "Expected '$input' to be rejected")
         }
@@ -31,14 +38,24 @@ class FloatDetectorTest {
 
     @Test
     fun `rejects leading zeroes before decimal point`() {
-        listOf("00.1", "01.2", "007.5").forEach { input ->
+        listOf("012.4", "00.1", "01.2", "007.5").forEach { input ->
             assertFalse(detector.test(input), "Expected '$input' to be rejected")
         }
     }
 
     @Test
     fun `rejects signs whitespace letters and multiple decimal points`() {
-        listOf("-1.0", "+1.0", " 1.0", "1.0 ", "1.a", "a.1", "1.2.3").forEach { input ->
+        listOf(
+            "123.123.",
+            "123.02a",
+            "-1.0",
+            "+1.0",
+            " 1.0",
+            "1.0 ",
+            "1.a",
+            "a.1",
+            "1.2.3",
+        ).forEach { input ->
             assertFalse(detector.test(input), "Expected '$input' to be rejected")
         }
     }
