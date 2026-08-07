@@ -43,7 +43,9 @@ tasks.jacocoTestCoverageVerification {
         rule {
             element = "CLASS"
             includes = listOf(
+                "org.example.detector.BinaryDetector",
                 "org.example.detector.FloatDetector",
+                "org.example.state.binary.*",
                 "org.example.state.floating.*",
             )
 
