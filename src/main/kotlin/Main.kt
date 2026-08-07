@@ -1,16 +1,65 @@
 package org.example
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import org.example.detector.*
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+fun runTest(detector: Detector, input: String, expected: Boolean) {
+    val actual = detector.test(input)
+    val status = if (expected == actual) "PASS" else "FAIL"
+    println("Input: \"$input\" | Expected: $expected | Actual: $actual | $status")
+}
+
+fun main() {
+    var detector: Detector
+
+    // Integer Detector
+    detector = IntegerDetector()
+    runTest(detector, "1", true)
+    runTest(detector, "112341234", true)
+    runTest(detector, "1asdfasdf", false)
+    runTest(detector, "a123", false)
+
+    // Float Detector
+    detector = FloatDetector()
+    runTest(detector, "1.2", true)
+    runTest(detector, "1123.41234", true)
+    runTest(detector, "2.0", true)
+    runTest(detector, "0", false)
+    runTest(detector, "a1.0", false)
+    runTest(detector, "23.", false)
+    runTest(detector, "23.a", false)
+    runTest(detector, "2.000000000", true)
+    runTest(detector, "02.4", false)
+
+    // Binary Detector
+    detector = BinaryDetector()
+    runTest(detector, "0", false)
+    runTest(detector, "1", true)
+    runTest(detector, "10", false)
+    runTest(detector, "11", true)
+    runTest(detector, "12", false)
+    runTest(detector, "101", true)
+    runTest(detector, "1001001", true)
+    runTest(detector, "1001a01", false)
+
+    // Email Detector
+    detector = EmailDetector()
+    runTest(detector, "jake.sorenson@gmail.com",true)
+    runTest(detector, "a@b.C", true)
+    runTest(detector, "!#$*.(){}jkls@abc.defg", true)
+    runTest(detector, "", false)
+    runTest(detector,"jake sorenson@gmail.com", false)
+    runTest(detector, "adb@def@ghi.com", false)
+    runTest(detector, "@abc.xyz", false)
+    runTest(detector, ".@bac.xyz", true)
+    runTest(detector, "jake@b@d.com", false)
+    runTest(detector, "kask@ jklj.com", false)
+    runTest(detector, "lkasjd@.lskdj.com", false)
+    runTest(detector, "lkasjd@.lkasjd", false)
+    runTest(detector, "lkasjd@@kkk.lkasjd", false)
+    runTest(detector, "jake.sorenson@gmail.c@m", false)
+    runTest(detector, "jake.sorenson@gmail.c.m", false)
+    runTest(detector, "jake.sorenson@gmail.c m", false)
+
+
+    // Password Detector
 }
