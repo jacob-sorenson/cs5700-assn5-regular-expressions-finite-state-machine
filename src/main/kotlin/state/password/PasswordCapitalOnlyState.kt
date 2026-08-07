@@ -6,16 +6,14 @@ import org.example.util.CharacterCategories
 class PasswordCapitalOnlyState: State {
     override fun process(character: String): State {
         return when {
-            character == " " ->
-                PasswordInvalidState()
-
-            CharacterCategories.isDigit(character) ||
-                    CharacterCategories.isLowerCase(character) ||
-                    CharacterCategories.isCapital(character) ->
+            CharacterCategories.isAlphaNumeric(character) ->
                 this
 
-            else ->
+            CharacterCategories.isPasswordSpecial(character) ->
                 PasswordCriteriaMetSpecialEndState()
+
+            else ->
+                PasswordInvalidState()
         }
     }
 }

@@ -22,6 +22,16 @@ object CharacterCategories {
                 character[0].toString() in "a".."z"
     }
 
+    fun isAlphaNumeric(character: String): Boolean {
 
-    //TODO: Maybe Add isPasswordSpecial method
+        return isDigit(character) ||
+                isLowerCase(character) ||
+                isCapital(character)
+
+    }
+
+    fun isPasswordSpecial(character: String): Boolean {
+            return character.length == 1 &&
+                    "!@#$%&*".contains(character)
+        }
 }
