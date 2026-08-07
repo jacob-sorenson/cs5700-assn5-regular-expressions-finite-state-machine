@@ -8,7 +8,5 @@ class IntegerInvalidState: State {
         return this
     }
 
-    override fun isAccepting(): Boolean {
-        return false
-    }
+
 }

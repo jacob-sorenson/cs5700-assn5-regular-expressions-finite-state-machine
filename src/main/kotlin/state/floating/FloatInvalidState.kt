@@ -7,7 +7,4 @@ class FloatInvalidState: State {
         return this
     }
 
-    override fun isAccepting(): Boolean {
-        return false
-    }
 }

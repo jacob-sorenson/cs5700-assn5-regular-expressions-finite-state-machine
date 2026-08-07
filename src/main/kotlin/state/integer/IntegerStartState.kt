@@ -13,8 +13,4 @@ class IntegerStartState: State {
         }
     }
 
-    override fun isAccepting(): Boolean {
-        return false
-
-    }
 }

@@ -18,7 +18,4 @@ class FloatStartState: State {
         }
     }
 
-    override fun isAccepting(): Boolean {
-        return false
-    }
 }
