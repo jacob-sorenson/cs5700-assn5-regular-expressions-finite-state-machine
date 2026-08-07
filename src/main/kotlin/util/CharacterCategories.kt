@@ -17,5 +17,11 @@ object CharacterCategories {
                 character[0].toString() in "A".."Z"
     }
 
+    fun isLowerCase(character: String): Boolean {
+        return character.length == 1 &&
+                character[0].toString() in "a".."z"
+    }
+
+
     //TODO: Maybe Add isPasswordSpecial method
 }
