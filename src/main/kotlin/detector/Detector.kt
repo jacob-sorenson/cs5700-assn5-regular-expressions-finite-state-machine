@@ -2,5 +2,5 @@ package org.example.detector
 
 interface Detector {
 
-    fun test(str: String): Boolean
+    fun test(input: String): Boolean
 }
