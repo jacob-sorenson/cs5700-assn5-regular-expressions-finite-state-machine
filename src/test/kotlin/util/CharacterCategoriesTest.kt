@@ -29,4 +29,26 @@ class CharacterCategoriesTest {
         listOf("a", "m", "z").forEach { assertTrue(CharacterCategories.isLowerCase(it)) }
         listOf("", "aa", "A", "1", "é").forEach { assertFalse(CharacterCategories.isLowerCase(it)) }
     }
+
+    @Test
+    fun `alphanumeric recognizes each category and rejects punctuation`() {
+        assertTrue(CharacterCategories.isAlphaNumeric("5"))
+        assertTrue(CharacterCategories.isAlphaNumeric("a"))
+        assertTrue(CharacterCategories.isAlphaNumeric("A"))
+        assertFalse(CharacterCategories.isAlphaNumeric(";"))
+    }
+
+    @Test
+    fun `password special recognizes exactly the qualifying characters`() {
+        "!@#$%&*".forEach { special ->
+            assertTrue(CharacterCategories.isPasswordSpecial(special.toString()))
+        }
+        assertFalse(CharacterCategories.isPasswordSpecial(";"))
+    }
+
+    @Test
+    fun `password special rejects empty and multi-character strings`() {
+        assertFalse(CharacterCategories.isPasswordSpecial(""))
+        assertFalse(CharacterCategories.isPasswordSpecial("!!"))
+    }
 }
