@@ -24,7 +24,14 @@ class PasswordSpecialOnlyStateTest {
     @Test
     fun `special characters remain in same state`() {
         val state = PasswordSpecialOnlyState()
-        listOf("!", "@", "^", ";", "(", "}").forEach { assertSame(state, state.process(it)) }
+        "!@#$%&*".forEach { assertSame(state, state.process(it.toString())) }
+    }
+
+    @Test
+    fun `unsupported punctuation transitions to invalid state`() {
+        listOf("^", ";", "(", "}").forEach {
+            assertIs<PasswordInvalidState>(PasswordSpecialOnlyState().process(it))
+        }
     }
 
     @Test

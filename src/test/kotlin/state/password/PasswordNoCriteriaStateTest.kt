@@ -29,9 +29,9 @@ class PasswordNoCriteriaStateTest {
     }
 
     @Test
-    fun `other special characters transition to special-only state`() {
+    fun `unsupported punctuation transitions to invalid state`() {
         listOf("^", ";", "(", "}").forEach {
-            assertIs<PasswordSpecialOnlyState>(PasswordNoCriteriaState().process(it))
+            assertIs<PasswordInvalidState>(PasswordNoCriteriaState().process(it))
         }
     }
 

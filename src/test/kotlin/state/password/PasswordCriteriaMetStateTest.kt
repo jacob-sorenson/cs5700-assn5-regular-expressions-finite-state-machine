@@ -24,9 +24,9 @@ class PasswordCriteriaMetStateTest {
     }
 
     @Test
-    fun `other special characters transition to special-end state`() {
+    fun `unsupported punctuation transitions to invalid state`() {
         listOf("^", ";", "(", "}").forEach {
-            assertIs<PasswordCriteriaMetSpecialEndState>(PasswordCriteriaMetState().process(it))
+            assertIs<PasswordInvalidState>(PasswordCriteriaMetState().process(it))
         }
     }
 
